@@ -34,7 +34,7 @@ For fairness, every VQR node's algorithm is same and open. A VQR node has no fun
 ![Image](https://github.com/users/GPDLabs/projects/1/assets/175085721/fbd5b561-e64a-46d6-80aa-4ad621aaac85)
 Fig. 2 Structure of Dice Network. QR: Quantum Randomness node, VQR: Verifiable Quantum Randomness node. 
 
->>**2.2 Proof-of-Randomness consensus**
+## **2.2 Proof-of-Randomness consensus**
 
 We have invented a proof-of-randomness (PoR) protocol for blockchain consensus, and released its whitepaper on arXiv: 
 [https://arxiv.org/abs/2211.15417](url)
@@ -48,7 +48,7 @@ Fig. 3 Simplified procedure of proof-of-randomness (PoR) protocol
 
 Therefore, we adopt PoR as the "mining" protocol of the quantum randomness network. Every QR node sends the SHA-256 hash value of its quantum random number to related VQR node, then a VQR node selects two winning QR nodes with PoR protocol.  
 
->>**2.3 Proof-of-Randomness mining**
+## **2.3 Proof-of-Randomness mining**
 
 The network produces verifiable quantum random numbers via PoR protocol mining. The mining protocol is called GPD-1. The process of GPD-1 is shown below. 
 
@@ -64,7 +64,7 @@ $$HS(m)=hash[ \sum_{n=1}^{N} H(m,n) ]$$(1)
 
 When a VQR node gets HS(m) in time round m, it selects a winner node whose H(m,n) is closest to HS(m). We call winner node's H(m,n) as H(m). If a QR node fails to upload its hash value in the time round m, its H(m,n) is zero and not selected. In time round m, QR node with H(m) uploads its original 32Mb quantum random numbers to be verified by the VQR node, and gets token bonus. 
 
->>**2.4 Quantum random number service**
+## **2.4 Quantum random number service**
 
 When a VQR node outputs verifiable quantum random numbers like an oracle machine, it follows a protocol called Q-VRF. The process of Q-VRF is shown below.
 
@@ -75,30 +75,30 @@ When a VQR node outputs verifiable quantum random numbers like an oracle machine
 ![Image](https://github.com/users/GPDLabs/projects/1/assets/175085721/7e153a2d-1e3d-4001-9c99-d912b5fb088e)
 Fig. 4 Relation between PoR mining and Quantum VRF
 
->**3. Technique Scheme**
+# **3. Technique Scheme**
 
->>**3.1 QR Hardwares**
+## **3.1 QR Hardwares**
 
 A QR node is a compact, portable, and energy-efficient integrated mining machine with an embedded QRNG module. The central component of a QR node is a small ARM architecture computer with Linux operating systems. Basic performance of a QR node requires CPU processor frequency >1Ghz, memory >4GB, and hard disk capacity >256GB. A QR node also has standard  like wireless networking and Ethernet interfaces.
 
 The QRNG module consists of a QRNG chip, a dedicated embedded processor, and a secure storage chip. QRNG module offers functions such as generating substantial quantum random numbers and typical hardware wallet capabilities. Nestled within the main platform's chassis, the QRNG module interfaces internally with the main platform and is managed by its drivers. 
 Users can initiate the QR node setup through WiFi or Bluetooth, as well as establish a connection to the network via an Ethernet port. Each QR node is assigned a unique serial number and anti-counterfeiting key, ensuring legitimacy through secure authentication when accessing a network.
 
->>**3.2 VQR Hardwares**
+## **3.2 VQR Hardwares**
 
 A VQR node needs to realize the management of multiple QR nodes, verify the quality of the random numbers from the QR nodes, and complete the PoR protocol. So VQR nodes need to be higher performance. Generally, a typical configuration of a PC or a server is fine. The CPU has 4 cores or more with each core's process frequency > 2GHz. The memory is > 16GB, the capacity of the hard disk is > 1TB. 100 MB wireless network and Ethernet interfaces are also required.
 
->>**3.3  QR Softwares**
+## **3.3  QR Softwares**
 
 The QR software has two levels. The first level is the software operating on QR's Linux system as the backend software. The second level is the user App, which includes functions such as setting QR device parameters, querying statuses, and conducting transactions. 
 
 The backend software on QR devices controls the QRNG module to generate random numbers, stores and manages these random numbers, responds to Proof of Randomness (PoR) requests sent from VQR devices, verifies the randomness of the numbers, calculates the hash values of specific random number segments and sends them to VQR devices, and communicates with user control devices (such as smart phones). It also has functions to send the complete random number to the VQR device if it wins a round in PoR.
 
->>**VQR Softwares**
+## **3.4 VQR Softwares**
 
 The software on a VQR node runs in windows or Linux system. It is capable of initiating PoR protocol including setting the conditions (such as a timed event, special manual input), sending notifications to all associated QR devices, and receiving response signals as well as user hash values from the QR devices participating in PoR. It calculates the common hash value of all participating users' hash data and sorts the users by the proximity of their absolute values. According to the PoR winning rules, it notifies the winning users, collects the random numbers from the winning users, and performs quality and legality checks. After the checks pass, it publishes the final results to all QR users and sends rewards to the winning QR users.
 
->**4. Roadmap**
+# **4. Roadmap**
 
 Dice Network aims to provide secure, reliable, and cost-effective random number services for Web3, promoting fundemental consensus of blockchains with PoR protocol and creating more exciting applications in the Web3. Our roadmap is arranged in two phases:
 
@@ -106,7 +106,7 @@ Dice Network aims to provide secure, reliable, and cost-effective random number 
 
 - Phase Two: Dice Chain. We will build a quantum random number blockchain with PoR consensus protocols and economic incentives to achieve decentralization, scalability and high security at same time.
 
->>**4.1 Dice Network phase**
+## **4.1 Dice Network phase**
 
 | Phase | Design | pre-launch | after launch |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Dice Network aims to provide secure, reliable, and cost-effective random number 
 | Documents | white paper & protocol | mining user manual | SDK documents |
 | Community |  | galxe/zealy tasks & Discord/telegram Forum | series writing & online activities |
 
->>**4.2 Dice Chain phase**
+## **4.2 Dice Chain phase**
 
 When the Dice Network is relatively big, a quantum randomness blockchain "Dice Chain" is necessary.  We can upgrade QR nodes to heavy QR nodes (HQR) with much more computing power and storage space to run this Dice Chain. VQR nodes are still there to verify all quantum random numbers, while token ledgers are taken over by heavy QR nodes.
 
@@ -128,9 +128,9 @@ Dice Chain may give a solution to blockchain trilemma. Its network structure is 
 ![Image](https://github.com/users/GPDLabs/projects/1/assets/175085721/2945c209-7f3c-4d18-9c04-0fa348b09625)
 Fig. 5 Structure of Dice Chain. HQR: Heavy Quantum Randomness node, VQR: Verifiable Quantum Randomness node.  
 
->**5. Economy system**
+# **5. Economy system (draft)** 
 
->>**5.1 Token Mint**
+## **5.1 Token Mint**
 
 Mining tokens by QR nodes produces the main value of Dice Network. At same time, Dice Network can provide an Oracle service of true random numbers to get payment. Therefore, it is natural to connect the initial value of tokens and the price of Oracle service.
 
